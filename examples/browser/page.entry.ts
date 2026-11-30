@@ -10,10 +10,10 @@
  * provider. The field holds it in memory, and the worker holds it in memory.
  */
 
+import { askInTurn } from "../../src/core/index.ts";
 import type { AgentEvent, JournalEntry } from "../../src/core/index.ts";
 import { createWorkerHost } from "../../src/worker/host.ts";
 import type { WorkerLike } from "../../src/worker/host.ts";
-import { askInTurn } from "./approvals.ts";
 import { cancelFrame } from "./frames.ts";
 import type { ApprovalRequest, HumanDecision } from "./frames.ts";
 import { createPageApp } from "./page.ts";
@@ -134,7 +134,7 @@ native.onmessage = (event: MessageEvent): void => {
  * once, and one dialog can only show one question. The queue is in
  * `approvals.ts`; this is the dialog it shows them in.
  */
-const askHuman = askInTurn<ApprovalRequest>(
+const askHuman = askInTurn<ApprovalRequest, HumanDecision>(
 	(request) =>
 		new Promise((resolve, reject) => {
 			byId("approve-tool").textContent = request.tool;
