@@ -10,6 +10,13 @@
  * "Code lines" is counted as: lines that are not blank and do not begin with a
  * comment marker. The metric is simple and reproducible on purpose — a cleverer
  * counter would parse strings, and a counter that can be fooled is not a budget.
+ *
+ * The bundle is measured the same way everywhere: the entry is written in the
+ * project's root and imports by relative path. The minifier names its symbols
+ * after the module ids, so a tree that lives at another path would produce
+ * another bundle — a byte or two apart — and a measurement that moves with the
+ * path is not a measurement. The site quotes these numbers, and its check
+ * compares them with the tree, so there is one measurement and two readers.
  */
 
 import { readFileSync, readdirSync, statSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -17,6 +24,7 @@ import { gzipSync } from "node:zlib";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, resolve, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 import { LAYERS } from "./layers.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -63,35 +71,53 @@ function codeLines(file) {
  * layer loads it together with the core, and the ceiling is on what an application
  * loads, not on what one barrel happens to export.
  */
-function measure(entries, outDir) {
-	const entry = join(outDir, "entry.ts");
-	const names = entries.map((_, index) => `m${index}`);
-	writeFileSync(
-		entry,
-		`${entries.map((path, index) => `import * as m${index} from ${JSON.stringify(path)};`).join("\n")}\nexport { ${names.join(", ")} };\n`,
-	);
-	execFileSync(
-		"bun",
-		["build", "--target=browser", "--minify", "--outfile", join(outDir, "bundle.js"), entry],
-		{ cwd: ROOT, stdio: "pipe" },
-	);
-	return gzipSync(readFileSync(join(outDir, "bundle.js")), { level: 9 }).byteLength;
+function measure(relativeEntries, outDir) {
+	const entry = join(ROOT, ".miha-bundle-entry.ts");
+	const names = relativeEntries.map((_, index) => `m${index}`);
+	try {
+		writeFileSync(
+			entry,
+			`${relativeEntries.map((path, index) => `import * as m${index} from ${JSON.stringify(path)};`).join("\n")}\nexport { ${names.join(", ")} };\n`,
+		);
+		execFileSync(
+			"bun",
+			["build", "--target=browser", "--minify", "--outfile", join(outDir, "bundle.js"), ".miha-bundle-entry.ts"],
+			{ cwd: ROOT, stdio: "pipe" },
+		);
+		return gzipSync(readFileSync(join(outDir, "bundle.js")), { level: 9 }).byteLength;
+	} finally {
+		rmSync(entry, { force: true });
+	}
+}
+
+/**
+ * The sizes of the harness: the core, and the core with the provider layer.
+ *
+ * Exported because the site quotes them and its check compares them with the
+ * tree: one measurement, two readers.
+ */
+export function bundleSizes() {
+	const outDir = mkdtempSync(join(tmpdir(), "miha-budget-"));
+	try {
+		return {
+			core: measure(["./src/index.ts"], outDir),
+			provider: measure(["./src/index.ts", "./src/llm/index.ts"], outDir),
+			limit: BUNDLE_LIMIT_BYTES,
+		};
+	} finally {
+		rmSync(outDir, { recursive: true, force: true });
+	}
 }
 
 function checkBundle() {
-	const outDir = mkdtempSync(join(tmpdir(), "miha-budget-"));
 	try {
-		const core = measure([join(ROOT, "src/index.ts")], outDir);
-		const everything = measure([join(ROOT, "src/index.ts"), join(ROOT, "src/llm/index.ts")], outDir);
-
-		console.log(`bundle   core ${core} B gzip, with the provider layer ${everything} B gzip (limit ${BUNDLE_LIMIT_BYTES} B)`);
-		if (everything > BUNDLE_LIMIT_BYTES) {
-			fail(`the bundle is ${everything} B gzip, over the ${BUNDLE_LIMIT_BYTES} B ceiling by ${everything - BUNDLE_LIMIT_BYTES} B`);
+		const { core, provider, limit } = bundleSizes();
+		console.log(`bundle   core ${core} B gzip, with the provider layer ${provider} B gzip (limit ${limit} B)`);
+		if (provider > limit) {
+			fail(`the bundle is ${provider} B gzip, over the ${limit} B ceiling by ${provider - limit} B`);
 		}
 	} catch (error) {
 		fail(`bundle build failed: ${error.message}`);
-	} finally {
-		rmSync(outDir, { recursive: true, force: true });
 	}
 }
 
@@ -149,14 +175,21 @@ function checkTypes() {
 
 /* --------------------------------------------------------------------- main */
 
-checkBundle();
-checkLayers();
-checkDependencies();
-checkTypes();
+// The checks run when this file is the one being run, and not when another
+// script imports the measurement it holds.
+const invokedDirectly =
+	process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
-if (findings.length > 0) {
-	console.log("");
-	for (const finding of findings) console.log(`FAIL ${finding}`);
-	process.exit(1);
+if (invokedDirectly) {
+	checkBundle();
+	checkLayers();
+	checkDependencies();
+	checkTypes();
+
+	if (findings.length > 0) {
+		console.log("");
+		for (const finding of findings) console.log(`FAIL ${finding}`);
+		process.exit(1);
+	}
+	console.log("\nbudget: OK");
 }
-console.log("\nbudget: OK");

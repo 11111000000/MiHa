@@ -37,48 +37,22 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "n
 import { gzipSync } from "node:zlib";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { bundleSizes } from "./check-budget.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const SITE = join(ROOT, "site/index.html");
 const CEILING = 30_000;
+
 
 const findings = [];
 const fail = (message) => findings.push(message);
 
 /* ----------------------------------------------------------------- measuring */
 
-/** Builds one bundle and returns its gzipped size, the way the budget measures. */
-function measure(entries, outDir) {
-	const entry = join(outDir, "entry.ts");
-	writeFileSync(
-		entry,
-		`${entries.map((path, index) => `import * as m${index} from ${JSON.stringify(path)};`).join("\n")}\nexport { ${entries.map((_, index) => `m${index}`).join(", ")} };\n`,
-	);
-	execFileSync(
-		"bun",
-		["build", "--target=browser", "--minify", "--outfile", join(outDir, "bundle.js"), entry],
-		{ cwd: ROOT, stdio: "pipe" },
-	);
-	return gzipSync(readFileSync(join(outDir, "bundle.js")), { level: 9 }).byteLength;
-}
-
 function run(command, args) {
 	const result = spawnSync(command, args, { cwd: ROOT, encoding: "utf8" });
 	if (result.error) throw result.error;
 	return `${result.stdout ?? ""}${result.stderr ?? ""}`;
-}
-
-/** The core's size and the size with the provider layer, from the tree itself. */
-function harnessBundles() {
-	const outDir = mkdtempSync(join(tmpdir(), "miha-site-"));
-	try {
-		return {
-			core: measure([join(ROOT, "src/index.ts")], outDir),
-			provider: measure([join(ROOT, "src/index.ts"), join(ROOT, "src/llm/index.ts")], outDir),
-		};
-	} finally {
-		rmSync(outDir, { recursive: true, force: true });
-	}
 }
 
 /** The example's two bundles, built fresh and counted together, as a browser downloads them. */
@@ -147,11 +121,11 @@ function numbersIn(text) {
 
 function main() {
 	const site = readFileSync(SITE, "utf8");
-	const bundles = harnessBundles();
+	const bundles = bundleSizes();
 	const truth = {
 		"core-bundle": [bundles.core],
 		"provider-bundle": [bundles.provider],
-		"bundle-ceiling": [CEILING],
+		"bundle-ceiling": [bundles.limit],
 		"in-situ-bundle": [exampleBundle()],
 		"tests": [testCount()],
 		"claims": [claimCount()],
