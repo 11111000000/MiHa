@@ -993,6 +993,23 @@
       "register": "fact",
       "control": "sed -i 's/return diff === 0;/return true;/' src/exchange/websocket.ts",
       "waiver": null
+    },
+    {
+      "id": "page-asks-one-at-a-time",
+      "text": "The page asks the human about one call at a time: a second question waits for the first answer, and every question is answered. The harness asks the host about the calls of a group together - the driver runs a group's calls in parallel - and one dialog cannot show two questions at once.",
+      "scope": [ "test/approvals.test.ts" ],
+      "source": null,
+      "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
+      "requirements": [
+        { "kind": "verifier", "spec": "bun test test/approvals.test.ts" }
+      ],
+      "falsifier": "Two questions are in flight and one of them is shown in place of the other, is lost, or is never answered",
+      "register": "fact",
+      "control": "sed -i 's/if (asking) return;/if (false) return;/' examples/browser/approvals.ts",
+      "waiver": null
     }
   ]
 }

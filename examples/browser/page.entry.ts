@@ -13,6 +13,7 @@
 import type { AgentEvent, JournalEntry } from "../../src/core/index.ts";
 import { createWorkerHost } from "../../src/worker/host.ts";
 import type { WorkerLike } from "../../src/worker/host.ts";
+import { askInTurn } from "./approvals.ts";
 import { cancelFrame } from "./frames.ts";
 import type { ApprovalRequest, HumanDecision } from "./frames.ts";
 import { createPageApp } from "./page.ts";
@@ -114,21 +115,33 @@ native.onmessage = (event: MessageEvent): void => {
 	worker.onmessage?.({ data: event.data });
 };
 
-/** The human is asked in a dialog, and the dialog answers the worker. */
-const askHuman = (request: ApprovalRequest): Promise<HumanDecision> =>
-	new Promise((resolve) => {
-		byId("approve-tool").textContent = request.tool;
-		byId("approve-args").textContent = JSON.stringify(request.args, null, 2);
-		const dialog = byId("approve") as HTMLDialogElement;
-		const settle = (decision: HumanDecision): void => {
-			dialog.close();
-			resolve(decision);
-		};
-		byId("approve-allow").onclick = (): void => settle({ allow: true });
-		byId("approve-deny").onclick = (): void =>
-			settle({ allow: false, reason: "the person refused the call" });
-		dialog.showModal();
-	});
+/**
+ * The human is asked in a dialog, and the dialog answers the worker.
+ *
+ * The questions come in a queue: the harness may ask about several calls at
+ * once, and one dialog can only show one question. The queue is in
+ * `approvals.ts`; this is the dialog it shows them in.
+ */
+const askHuman = askInTurn<ApprovalRequest>(
+	(request) =>
+		new Promise((resolve, reject) => {
+			byId("approve-tool").textContent = request.tool;
+			byId("approve-args").textContent = JSON.stringify(request.args, null, 2);
+			const dialog = byId("approve") as HTMLDialogElement;
+			const settle = (decision: HumanDecision): void => {
+				dialog.close();
+				resolve(decision);
+			};
+			byId("approve-allow").onclick = (): void => settle({ allow: true });
+			byId("approve-deny").onclick = (): void =>
+				settle({ allow: false, reason: "the person refused the call" });
+			try {
+				dialog.showModal();
+			} catch (error) {
+				reject(error);
+			}
+		}),
+);
 
 let postToWorker: (frame: unknown) => void = () => {};
 
