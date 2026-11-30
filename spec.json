@@ -1,5 +1,5 @@
 {
-  "schema_version": 6,
+  "schema_version": 7,
   "goal": {
     "text": "MiHa is a reference-grade browser agent harness: its budget, its laws and its document graph are all machine-checked, and every claim below is proven with a negative control",
     "scope": [ "docs/", "scripts/", "src/", "test/", "package.json" ],
@@ -25,6 +25,9 @@
         }
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun scripts/check-docs.mjs links" }
       ],
@@ -50,6 +53,9 @@
         }
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -78,6 +84,9 @@
         }
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -106,6 +115,9 @@
         }
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun scripts/check-budget.mjs" }
       ],
@@ -131,6 +143,9 @@
         }
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/event-stream.test.ts" }
       ],
@@ -156,6 +171,9 @@
         }
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/dialect.test.ts" }
       ],
@@ -178,6 +196,9 @@
         "review": null
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/tools.test.ts" }
       ],
@@ -201,6 +222,9 @@
         "review": null
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/e2e.test.ts" }
       ],
@@ -218,6 +242,9 @@
       ],
       "source": null,
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh scripts/checks.sh" }
       ],
@@ -243,6 +270,9 @@
         }
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/llm.test.ts" }
       ],
@@ -268,6 +298,9 @@
         }
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/llm.test.ts" }
       ],
@@ -286,6 +319,9 @@
       ],
       "source": null,
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun scripts/check-docs.mjs layers" }
       ],
@@ -300,6 +336,9 @@
       "scope": [ "src/worker/", "test/worker.test.ts" ],
       "source": null,
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/worker.test.ts" }
       ],
@@ -314,6 +353,9 @@
       "scope": [ "src/worker/", "test/worker.test.ts" ],
       "source": null,
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/worker.test.ts" }
       ],
@@ -328,6 +370,9 @@
       "scope": [ "src/worker/", "test/worker.test.ts" ],
       "source": null,
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/worker.test.ts" }
       ],
@@ -342,6 +387,9 @@
       "scope": [ "src/worker/", "test/worker.test.ts" ],
       "source": null,
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/worker.test.ts" }
       ],
@@ -356,6 +404,9 @@
       "scope": [ "src/worker/", "test/worker.test.ts" ],
       "source": null,
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/worker.test.ts" }
       ],
@@ -379,6 +430,9 @@
         "review": null
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -404,6 +458,9 @@
         "review": null
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/exchange.test.ts" }
       ],
@@ -424,6 +481,9 @@
         "review": null
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/approve.test.ts" }
       ],
@@ -453,6 +513,9 @@
         }
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/result-budget.test.ts" }
       ],
@@ -481,6 +544,9 @@
         }
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/defaults.test.ts" }
       ],
@@ -501,6 +567,9 @@
         "review": null
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/journal.test.ts" }
       ],
@@ -529,6 +598,9 @@
         }
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -561,6 +633,9 @@
         }
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -592,6 +667,9 @@
         }
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -623,6 +701,9 @@
         }
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/trace.test.ts" }
       ],
@@ -640,6 +721,9 @@
       ],
       "source": null,
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -657,6 +741,9 @@
       "scope": [ "src/core/loop.ts", "test/prepare-request.test.ts" ],
       "source": null,
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -676,6 +763,9 @@
       ],
       "source": null,
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/phase-derived.test.ts" }
       ],
@@ -693,6 +783,9 @@
       ],
       "source": null,
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -716,6 +809,9 @@
         "review": null
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/ui.test.ts" }
       ],
@@ -738,6 +834,9 @@
         "review": null
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/ui-registry.test.ts" }
       ],
@@ -752,6 +851,9 @@
       "scope": [ "src/exchange/", "test/exchange-transport.test.ts" ],
       "source": null,
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -769,6 +871,9 @@
       "scope": [ "src/exchange/", "test/exchange-transport.test.ts" ],
       "source": null,
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -786,6 +891,9 @@
       "scope": [ "examples/browser/", "test/browser-example.test.ts" ],
       "source": null,
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -805,6 +913,9 @@
       ],
       "source": null,
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/tool-timeout.test.ts" }
       ],
@@ -821,6 +932,9 @@
       ],
       "source": null,
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/host-digest.test.ts" }
       ],
@@ -841,6 +955,9 @@
         "review": null
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/peer-optional.test.ts" }
       ],
@@ -866,6 +983,9 @@
         }
       },
       "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "bun test test/exchange-auth.test.ts" }
       ],
