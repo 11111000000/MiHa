@@ -25,3 +25,9 @@ bun scripts/check-docs.mjs layers
 
 echo "── tests ───────────────────────────────────────────────"
 bun test
+
+# The site quotes measurements — the bundle in situ, the tests, the claims. A
+# number typed by hand goes stale, so the page is compared with the tree: the
+# check measures what the tree measures and reads the page's own facts.
+echo "── site ────────────────────────────────────────────────"
+bun scripts/check-site.mjs

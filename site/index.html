@@ -142,11 +142,11 @@
   </div>
   <p class="tagline">A browser-first agent harness with an optional peer, written for embedding into any application.</p>
   <div class="badges">
-    <span class="badge">the whole example <b>14 836 B</b> gzip</span>
-    <span class="badge">the ceiling <b>30 000 B</b></span>
-    <span class="badge"><b>437</b> tests</span>
-    <span class="badge"><b>36</b> claims, each with a negative control</span>
-    <span class="badge">runtime deps <b>0</b></span>
+    <span class="badge">the whole example <b data-fact="in-situ-bundle">14 842 B</b> gzip</span>
+    <span class="badge">the ceiling <b data-fact="bundle-ceiling">30 000 B</b></span>
+    <span class="badge"><b data-fact="tests">444</b> tests</span>
+    <span class="badge"><b data-fact="claims">40</b> claims, each with a negative control</span>
+    <span class="badge">runtime deps <b data-fact="dependencies">0</b></span>
   </div>
   <div class="qualities">
     <span>effective</span><span>reliable</span><span>small</span><span>frugal</span>
@@ -160,12 +160,12 @@
   harness and provider adapter and peer exchange and interface layer, is measured on
   every gate run. The build fails if it does not fit.</p>
   <div class="bar"><i style="width: 49.5%"></i></div>
-  <div class="bar-label"><span>the browser example, in situ</span><span>14 836 / 30 000 B gzip</span></div>
+  <div class="bar-label"><span>the browser example, in situ</span><span data-fact="in-situ-bar">14 842 / 30 000 B gzip</span></div>
   <div class="grid2">
-    <div class="stat"><b>8 486 B</b><div class="muted">the core, gzipped — the journal, the projection, the state machine, the driver</div></div>
-    <div class="stat"><b>10 079 B</b><div class="muted">with the provider layer — an OpenAI-compatible adapter, measured against MiniMax-M3</div></div>
-    <div class="stat"><b>437 tests · 39 claims</b><div class="muted">every claim carries a falsifier and a negative control that provably breaks it</div></div>
-    <div class="stat"><b>0 dependencies</b><div class="muted">nothing from npm at runtime — the browser loads only what this repository wrote</div></div>
+    <div class="stat"><b data-fact="core-bundle">8 486 B</b><div class="muted">the core, gzipped — the journal, the projection, the state machine, the driver</div></div>
+    <div class="stat"><b data-fact="provider-bundle">10 079 B</b><div class="muted">with the provider layer — an OpenAI-compatible adapter; the example asks MiniMax-M2.5-highspeed</div></div>
+    <div class="stat"><b><span data-fact="tests">444</span> tests · <span data-fact="claims">40</span> claims</b><div class="muted">every claim carries a falsifier and a negative control that provably breaks it</div></div>
+    <div class="stat"><b><span data-fact="dependencies">0</span> dependencies</b><div class="muted">nothing from npm at runtime — the browser loads only what this repository wrote</div></div>
   </div>
 </section>
 
@@ -202,9 +202,9 @@
     <text x="765" y="80" text-anchor="middle" class="d-chiptext">persist()</text>
 
     <!-- THE PROVIDER -->
-    <rect x="16" y="170" width="160" height="72" rx="10" class="d-box"/>
+    <rect x="16" y="170" width="200" height="72" rx="10" class="d-box"/>
     <text x="32" y="196" class="d-title">THE PROVIDER</text>
-    <text x="32" y="216" class="d-sub">MiniMax-M3</text>
+    <text x="32" y="216" class="d-sub">MiniMax-M2.5-highspeed</text>
 
     <!-- THE DRIVER -->
     <rect x="250" y="170" width="420" height="72" rx="10" class="d-box"/>
@@ -492,19 +492,19 @@
 <section id="docs">
   <h2><span class="no">09</span>The record</h2>
   <p>Every decision is written down, numbered, and carried by evidence: nineteen
-  ADRs, five research notes, a method document, and a specification file that a tool
+  ADRs, <span data-fact="research-notes">6</span> research notes, a method document, and a specification file that a tool
   checks on every commit.</p>
   <div class="grid2">
     <div class="stat"><a href="https://github.com/11111000000/MiHa/tree/docs/stage-1-architecture/docs/architecture.md"><b>docs/architecture.md</b></a><div class="muted">the whole design: the five parts, a run end to end, the laws, the budgets</div></div>
-    <div class="stat"><a href="https://github.com/11111000000/MiHa/tree/docs/stage-1-architecture/docs/adr"><b>docs/adr/</b></a><div class="muted">nineteen decisions, from the core architecture to the fieldwork</div></div>
+    <div class="stat"><a href="https://github.com/11111000000/MiHa/tree/docs/stage-1-architecture/docs/adr"><b>docs/adr/</b></a><div class="muted"><span data-fact="decisions">21</span> decisions, from the core architecture to the peer link that authenticates</div></div>
     <div class="stat"><a href="https://github.com/11111000000/MiHa/tree/docs/stage-1-architecture/docs/method.md"><b>docs/method.md</b></a><div class="muted">how this repository is developed: the claim → code → proof → commit loop</div></div>
     <div class="stat"><a href="https://github.com/11111000000/MiHa/tree/docs/research"><b>docs/research/</b></a><div class="muted">what was read and measured: reference harnesses, browser isolation, alternatives</div></div>
   </div>
 </section>
 
 <footer>
-  <div>MIT · <a class="mono" href="https://github.com/11111000000/MiHa">github.com/11111000000/MiHa</a></div>
-  <div class="mono" style="margin-top:6px">the numbers on this page come from the build. <span class="mono">scripts/check-budget.mjs</span> and <span class="mono">mathc run</span> decide.</div>
+  <div>v0.1 · released 2026-11-28 · <a class="mono" href="https://github.com/11111000000/MiHa/releases/tag/v0.1">the release</a> · MIT · <a class="mono" href="https://github.com/11111000000/MiHa">github.com/11111000000/MiHa</a></div>
+  <div class="mono" style="margin-top:6px">the numbers on this page come from the build. <span class="mono">scripts/check-site.mjs</span>, <span class="mono">scripts/check-budget.mjs</span> and <span class="mono">mathc run</span> decide.</div>
 </footer>
 
 </div>
