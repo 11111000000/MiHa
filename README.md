@@ -68,11 +68,13 @@ qualities of the harness itself: **effective · reliable · small · frugal**.
 | `docs/adr/0010-context-policy.md` | the context policy: 128 KiB, and what does not fit is collapsed |
 | `docs/adr/0011-receiving-side.md` | the optional peer: the receiving side runs the task with its own tools |
 | `docs/adr/0012-cassette.md` | the cassette: the provider's responses under the hash of the request |
+| `docs/adr/0015-provider-defects.md` | what a discriminator found in the wire, the seam and the cancellation |
+| `docs/adr/0016-interface-layer.md` | the interface layer: the registry, the flat spec, the patches |
 | `docs/adr/0017-tool-timeout-and-host-digest.md` | the tool timeout (120 s) and the host's better digest |
 | `docs/adr/0018-fieldwork.md` | the fieldwork: a live run against MiniMax, and the bundle measured in situ |
 | `docs/adr/0019-worker-placement.md` | where the journal lives when the harness runs in a worker |
 | `docs/adr/0020-embeddable-first.md` | the peer is an optional layer; the wire is an interface between two instances of this harness |
-| `docs/adr/0019-worker-placement.md` | where the journal lives when the harness runs in a worker |
+| `docs/adr/0021-peer-auth.md` | the peer link authenticates: the handshake before any task frame |
 | `docs/adr/0004-quality-bar.md` | the quality bar and the budgets it is measured against |
 | `docs/adr/0003-core-scope.md` | how much of pi to take, and what "parity" means |
 | `docs/adr/0002-core-harness.md` | the architecture |
@@ -82,57 +84,63 @@ qualities of the harness itself: **effective · reliable · small · frugal**.
 | `docs/research/03-pi-core-teardown.md` | pi's core taken apart, and the reachability of parity |
 | `docs/research/04-build-vs-use.md` | our core against pi's: the measured comparison, the pros and the cons |
 | `docs/research/05-alternative-architectures.md` | the alternative architectures, and what the evidence says about ours |
+| `docs/research/06-measurements.md` | a hundred and thirteen tasks against MiniMax: what our own defaults cost |
 
 ## Status
 
-Research and architecture are done; the first implementation slice is in place.
+**v0.1** — released on 2026-11-28: [the release](https://github.com/11111000000/MiHa/releases/tag/v0.1),
+[the site](https://11111000000.github.io/MiHa/), [a live example](https://11111000000.github.io/MiHa/example/).
+Forty claims, each with a falsifier and a negative control that provably breaks it;
+444 tests; zero runtime dependencies.
 
 Decided: TypeScript, browser-first; **our own core**, written for the job, with
 upstream pi's browser-safe test suite as the conformance specification rather than as a
 dependency or a fork; one package, zero runtime dependencies; the browser bundle must
 fit **30 KB gzip**; in the browser the core runs in a Worker with the main thread as
-host for DOM and storage; the frontend and backend agents exchange tasks over one
-symmetric protocol that carries peer-initiated tool calls.
+host for DOM and storage; the peer layer is **optional**
+([ADR 0020](docs/adr/0020-embeddable-first.md)) and, when it is there, it authenticates
+before anything crosses it ([ADR 0021](docs/adr/0021-peer-auth.md)).
 
 In place now: the message and event algebras, the event stream with its five laws, our
-own tool-parameter schema dialect, the tool contract and dispatch plan, the append-only
-transcript, the six-state machine, the driver and the provider layer — an agent runs end
-to end against a scripted or OpenAI-compatible provider, plus the capability bridge
-and the host that lets a worker ask the application for the DOM and the storage, plus
-the delegating side of the peer exchange: 107 tests, 5 096 B gzip for the core and
-6 516 B with the provider layer, against a 30 000 B ceiling. Zero runtime dependencies.
+own tool-parameter schema dialect, the tool contract and dispatch plan, the journal as
+durable events, the six-state machine, the driver and the provider layer — an agent runs
+end to end against a scripted or an OpenAI-compatible provider — plus the capability
+bridge and the worker host, both sides of the peer exchange over a real WebSocket, the
+cassette and its replay, and the interface layer.
 
-Every claim has been through a **discriminator** — an agent whose job is to break the
-work rather than confirm it. The first pass found four defects that every proven
-control had missed: a closed set that leaked `Object.prototype`, a cancelled run that
-answered one call twice, a provider failure that dropped the streamed call, and an
-external abort signal that did nothing at all. The protocol is in
-[docs/discriminator.md](docs/discriminator.md).
+The numbers, measured: **444 tests** in 29 files, **40 claims**, **8 486 B gzip** for the
+core and **10 079 B** with the provider layer; the whole example, measured in a browser,
+is **14 836 B** against the 30 000 B ceiling. Zero runtime dependencies, zero `any`.
+
+The harness has run against a real provider, with the human asked before the tool ran
+([ADR 0018](docs/adr/0018-fieldwork.md)), and that run is recorded as a cassette that
+replays without a network. The measurement of 113 real tasks is in
+[research 06](docs/research/06-measurements.md): all three policy defaults are bounds,
+and none of them fired once.
+
+**What is not proven.** The thirteen claims declared after the last recorded
+discriminator round have not met one: a control proves the verifier is sensitive to a
+single mutation, and only a discriminator proves the claim. The live run was driven from
+Node over the page's wiring, not from the browser's own window — the page loads, the run
+inside its worker does not yet. The measurement covered short tasks (a median of two
+turns), so the bounds are unproven for a long run. The protocol of the discriminator is
+in [docs/discriminator.md](docs/discriminator.md).
 
 The core is designed as a **pure transition function**: it performs no I/O and emits
 intents, the driver performs them, and the laws are properties of that function. The run
-is a six-state machine, the transcript is append-only with a derived context, and the
+is a six-state machine, the journal is append-only with a derived context, and the
 tool dispatch policy is ours rather than inherited.
 
-Four decisions of the design pass are settled in ADR 0006: the transcript is the durable
+Four decisions of the design pass are settled in ADR 0006: the journal is the durable
 record; the provider request is a plain message list the adapter lowers; the core never
 reads a clock; the turn limit is a policy with its own value for a delegated task.
 The third one had a consequence worth stating — the core cannot stamp time on its own
-messages, so messages carry no timestamp and the transcript is appended by intent, with
+messages, so messages carry no timestamp and the journal is appended by intent, with
 the host doing the writing.
 
 Open, and recorded in the ADRs: whether the dialect ships as its own package; the
 coercion default; whether the reference implementation ships a TUI; the backend harness
 option; the exchange frames in detail.
-
-Decided: TypeScript, browser-first; one package with enforced internal layers; the agent
-core is a pinned, trimmed port of upstream `pi-agent-core` (2 548 LOC, browser-safe as
-published); one provider seam, host-supplied; tools are a plain array with a permission
-hook rather than a policy engine; in the browser, a Worker with the main thread as host;
-symmetric task exchange with a backend peer.
-
-Open, and recorded in ADR 0002: whether MiHa ships a ready-made worker host or only the
-capability bridge; the exchange transport; credential scope on delegated work; naming.
 
 ## Working method
 
