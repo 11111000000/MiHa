@@ -58,6 +58,18 @@ const eventText = (event: AgentEvent): string => {
 	}
 };
 
+/**
+ * The page's own line about the run.
+ *
+ * The status says what the run is doing, so it must say when the run is
+ * over: a page that still says "running" after the run has ended is a page
+ * that lies about the one thing it shows.
+ */
+const showEvent = (event: AgentEvent): void => {
+	line("events", eventText(event));
+	if (event.type === "agent_end") byId("status").textContent = `run ended: ${event.outcome.kind}`;
+};
+
 /** What the journal pane says about an entry. */
 const journalText = (entry: JournalEntry): string => {
 	switch (entry.kind) {
@@ -150,7 +162,7 @@ const app = createPageApp({
 	capabilities: table,
 	askHuman,
 	post: (frame) => postToWorker(frame),
-	onEvent: (event) => line("events", eventText(event)),
+	onEvent: showEvent,
 	onJournal: (entry) => line("journal", journalText(entry)),
 	onPeerJournal: (entry) => line("peer-journal", journalText(entry)),
 	onPeerOutcome: (taskId, outcome) => line("peer-journal", `${taskId} ended: ${outcome.kind}`),
@@ -159,7 +171,7 @@ const app = createPageApp({
 
 const host = createWorkerHost(worker, {
 	capabilities: table,
-	onEvent: (event) => line("events", eventText(event)),
+	onEvent: showEvent,
 	onOtherFrame: (frame) => {
 		app.handle(frame);
 	},
