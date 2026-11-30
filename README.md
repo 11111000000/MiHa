@@ -108,9 +108,9 @@ end to end against a scripted or an OpenAI-compatible provider — plus the capa
 bridge and the worker host, both sides of the peer exchange over a real WebSocket, the
 cassette and its replay, and the interface layer.
 
-The numbers, measured: **444 tests** in 29 files, **40 claims**, **8 486 B gzip** for the
-core and **10 079 B** with the provider layer; the whole example, measured in a browser,
-is **14 836 B** against the 30 000 B ceiling. Zero runtime dependencies, zero `any`.
+The numbers, measured: **446 tests** in 29 files, **41 claims**, **8 596 B gzip** for the
+core and **10 193 B** with the provider layer; the whole example, measured in a browser,
+is **14 976 B** against the 30 000 B ceiling. Zero runtime dependencies, zero `any`.
 
 The harness has run against a real provider, with the human asked before the tool ran
 ([ADR 0018](docs/adr/0018-fieldwork.md)), and that run is recorded as a cassette that

@@ -993,6 +993,23 @@
       "register": "fact",
       "control": "sed -i 's/return diff === 0;/return true;/' src/exchange/websocket.ts",
       "waiver": null
+    },
+    {
+      "id": "page-asks-one-at-a-time",
+      "text": "The harness asks the host about the calls of a group together - the driver runs a group's calls in parallel - so the approve seam may be asked about several calls before any of them is answered. The queue that askInTurn gives a host shows one question at a time, and every question is answered: none is shown in place of another, none is lost, and a question that cannot be shown is the caller's to refuse.",
+      "scope": [ "src/core/approvals.ts", "test/approvals.test.ts" ],
+      "source": null,
+      "owner": "petr p.b.kosov@yandex.ru",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
+      "requirements": [
+        { "kind": "verifier", "spec": "bun test test/approvals.test.ts" }
+      ],
+      "falsifier": "Two questions are in flight and one of them is shown in place of the other, is lost, or is never answered",
+      "register": "fact",
+      "control": "sed -i 's/if (asking) return;/if (false) return;/' src/core/approvals.ts",
+      "waiver": null
     }
   ]
 }

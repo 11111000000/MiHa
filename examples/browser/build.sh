@@ -15,9 +15,15 @@ here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 out=${1:-"$here/dist"}
 
 mkdir -p "$out"
+out=$(CDPATH= cd -- "$out" && pwd)
 
-bun build --target=browser --format=esm --minify --outfile "$out/app.js" "$here/page.entry.ts"
-bun build --target=browser --format=esm --minify --outfile "$out/worker.js" "$here/worker.entry.ts"
-cp "$here/index.html" "$out/index.html"
+# The entries are named relative to the example's own directory: the minifier
+# names its symbols after the module ids, so a build that carried the path of
+# the tree would be a byte or two apart from another machine's. The bundle is
+# measured, and a measurement that moves with the path is not a measurement.
+cd "$here"
+bun build --target=browser --format=esm --minify --outfile "$out/app.js" page.entry.ts
+bun build --target=browser --format=esm --minify --outfile "$out/worker.js" worker.entry.ts
+cp index.html "$out/index.html"
 
 bun "$here/measure.mjs" "$out"
