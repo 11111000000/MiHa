@@ -297,15 +297,39 @@ Resident memory O(window + context + one result), by law.
 
 ---
 
-## 8. What remains to build, in order
+## 8. What is built, and what remains
 
-1. **The journal as durable events** — the entry union, the window, the envelope. R1
-   depends on it; so does everything below.
-2. **The projection** — the incremental fold, the replay law's test.
-3. **The async `approve` seam** — replacing the core's synchronous hook; the
-   human-in-the-loop gap closes here.
-4. **The result budget and `prepareRequest`** — both small, both on the driver.
-5. **The receiving side of the exchange** — `delegate()` from the other end.
-6. **The cassette** — the provider responses, keyed by request hash; replay mode.
-7. **The interface layer** — if the agent is to draw interfaces.
-8. **A run in a real browser, against a real provider, over a real socket.**
+The first seven items below are built, and each has a claim that holds:
+
+1. **The journal as durable events** — the entry union, the window, the envelope
+   (`journal-events`, `journal-window`).
+2. **The projection** — the incremental fold, the replay law's test (`journal-events`).
+3. **The async `approve` seam** — the human-in-the-loop gap, closed (`approve-seam`).
+4. **The result budget and `prepareRequest`** — both on the driver (`result-budget`,
+   `driver-request-seam`).
+5. **The receiving side of the exchange** — `delegate()` read from the other end
+   (`exchange-receive-laws`).
+6. **The cassette** — the provider responses, keyed by request hash; replay mode
+   (`trace-cassette-laws`).
+7. **The interface layer** — the registry, the flat spec, the patches (`ui-spec-laws`,
+   `ui-registry-laws`).
+8. **A run in a real browser, against a real provider, over a real socket** — the run
+   happened against a real provider over the page's own wiring, but it was driven from
+   Node rather than from the browser's window
+   ([ADR 0018](./adr/0018-fieldwork.md)); the socket is real in the tests, and the run
+   the browser drives itself is still open.
+
+**What remains after v0.1.**
+
+1. **The record catches up with the code.** This section, `docs/plan.md` and the README
+   described the project as it was before the implementation.
+2. **A discriminator over the claims declared after ADR 0015.** Thirteen claims have
+   never met one: a control proves the verifier is sensitive to one mutation, and only
+   a discriminator proves the claim.
+3. **The bounds under a long run.** The 113 measured tasks were short — a median of two
+   turns — so where the context budget fires, and what compaction costs, are still
+   unmeasured ([research 06](./research/06-measurements.md)).
+4. **The run from the browser's own window**, and the rotation of the peer's token.
+5. **The open questions of the owner**: the size of a spec (ADR 0016), a refusal that
+   declares what this side can do (ADR 0011), the cassette's retention (ADR 0008 and
+   0012), the backend harness (ADR 0003).

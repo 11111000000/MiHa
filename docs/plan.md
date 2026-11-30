@@ -190,9 +190,15 @@ throwing tool is answered rather than crashing the delegator, a refusal becomes 
 failure carrying the reason, every answer carries the call's own id, and a frame for
 another task is not ours.
 
-Still to do: the **receiving side** — the side that accepts a task, runs its own agent
-on it, and calls back. The protocol is symmetric, so that side is this code read from
-the other end.
+The receiving side is **done** too: `src/exchange/receive.ts` accepts a task, refuses one
+it will not take (and says why), runs it with **its own** tools, sends the run's journal
+entries back as they are written, and ends with the run's own outcome
+([ADR 0011](./adr/0011-receiving-side.md)). Proven by `exchange-receive-laws`.
+
+The transport is a **real** WebSocket, not a double: `test/exchange-transport.test.ts`
+opens a server on the loopback interface and speaks the protocol over it. The link
+authenticates before any task frame crosses it
+([ADR 0021](./adr/0021-peer-auth.md)), proven by `exchange-auth-laws`.
 
 ### 9. The trace and record/replay — **the cassette is done**
 
@@ -207,12 +213,59 @@ request that diverged.
 Proven by: a recorded run replays to the same transcript; a diverging run is reported
 as a divergence with the first differing input.
 
-### 10. The interface layer — optional
+### 10. The interface layer — **done**
 
-`src/ui/` — the registry, the flat spec, the patches.
+`src/ui/` — the registry, the flat spec, the patches. 407 code lines of a budget of 800.
 
-Proven by: a spec is rejected before rendering when it names an unknown component; the
-same spec rendered twice gives the same tree.
+Proven by two claims. `ui-spec-laws`: a spec is rejected before rendering when it names
+an unknown component, and the same spec rendered twice gives the same tree.
+`ui-registry-laws`: two components with one name are refused, the closed set does not
+leak `Object.prototype`, and a patch may not reach outside the registry.
+
+### 11. The fieldwork — **done**: a live run, a cassette, a hundred tasks
+
+`examples/browser/` — the example application: the page, the worker, the bridge, the
+provider, the peer link. A live run against a real provider, with the human asked
+before the tool ran ([ADR 0018](./adr/0018-fieldwork.md)); the run recorded as a
+cassette and replayed without a network (`test/trace-replay.test.ts`); and 113 tasks
+measured against MiniMax-M2.5-highspeed
+([research 06](./research/06-measurements.md)).
+
+The measurement's honest finding: **all three policy defaults are bounds, and none of
+them fired once in 113 real tasks.** The turn limit stayed at 32, the context budget at
+128 KiB, the result budget at 8 192 B — not because the numbers were lucky, but because
+the measurement showed they are ceilings for a runaway, not targets for a common task.
+
+What it does not say: our tasks were short — a median of two turns, a maximum of four.
+The literature's real tasks run 16.2 turns. The bounds are unproven for a long run.
+
+### 12. The peer link authenticates — **done**
+
+[ADR 0021](./adr/0021-peer-auth.md): the handshake travels before any task frame; a link
+whose ends disagree on the token carries nothing in either direction; the compare never
+leaves the token's shadow. Proven by `exchange-auth-laws`.
+
+What is still not built: rotation. The secret is held in two places, and a host that
+loses it loses the link.
+
+### 13. What remains
+
+1. **The record catches up with the code.** `docs/architecture.md` §8 and this file
+   described the project as it was before the implementation; they now describe v0.1.
+2. **A discriminator over the claims declared after ADR 0015.** Thirteen claims have
+   never met one: `provider-minimax`, `driver-request-seam`, `phase-derived`,
+   `exchange-decisions`, `ui-spec-laws`, `ui-registry-laws`, `exchange-transport`,
+   `exchange-failure-ends-the-task`, `browser-example`, `tool-timeout`, `host-digest`,
+   `peer-optional`, `exchange-auth-laws`. A control proves the verifier is sensitive to
+   one mutation; only a discriminator proves the claim.
+3. **The bounds under a long run.** The measurement above covers short tasks. Where the
+   context budget fires, and what compaction costs, are still unmeasured.
+4. **The run from the browser's own window.** ADR 0018 drove the run from Node over the
+   page's wiring. The page loads; the run inside its worker has not been driven from
+   the page.
+5. **The open questions of the owner.** ADR 0016 (the size of a spec), ADR 0011 (a
+   refusal that declares what this side can do), ADR 0008 and 0012 (the cassette's
+   retention), ADR 0021 (rotation), ADR 0003 (the backend harness).
 
 ## Where each piece is written down
 
@@ -223,12 +276,23 @@ same spec rendered twice gives the same tree.
 | the quality bar and the budgets | `docs/adr/0004-quality-bar.md` |
 | the core harness: state machine, tools, dispatch, exchange | `docs/adr/0005-core-harness.md` |
 | the four decisions of the design pass | `docs/adr/0006-core-decisions.md` |
+| the final architecture | `docs/adr/0008-final-architecture.md` |
+| the policy defaults: result 8 192 B, turns 32, window 64 | `docs/adr/0009-policy-defaults.md` |
+| the context policy: 128 KiB, and what does not fit is collapsed | `docs/adr/0010-context-policy.md` |
+| the receiving side of the exchange | `docs/adr/0011-receiving-side.md` |
+| the cassette | `docs/adr/0012-cassette.md` |
+| MiniMax's provider facts | `docs/adr/0014-minimax.md` |
+| what a discriminator found | `docs/adr/0015-provider-defects.md` |
+| the interface layer | `docs/adr/0016-interface-layer.md` |
+| the fieldwork | `docs/adr/0018-fieldwork.md` |
+| the peer is an optional layer | `docs/adr/0020-embeddable-first.md` |
+| the peer link authenticates | `docs/adr/0021-peer-auth.md` |
 | what was read and measured | `docs/research/` |
 
 ## The method
 
 Every claim is stated with a falsifier, checked by a machine, and proved to be
-sensitive by a negative control that breaks it. The trail is in `.math/v5/`, the
+sensitive by a negative control that breaks it. The trail is in `.math/v7/`, the
 specification in `spec.json`, and `mathc run` is the gate.
 
 ```sh
