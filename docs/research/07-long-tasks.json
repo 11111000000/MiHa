@@ -1,0 +1,380 @@
+{
+  "summary": {
+    "model": "MiniMax-M2.5-highspeed",
+    "tasks": 16,
+    "completed": 15,
+    "calls": {
+      "median": 21,
+      "p90": 144,
+      "max": 164
+    },
+    "turns": {
+      "median": 5,
+      "p90": 16,
+      "max": 31
+    },
+    "entries": {
+      "median": 49,
+      "max": 373
+    },
+    "journalBytes": {
+      "median": 54218,
+      "p90": 761258,
+      "max": 861143
+    },
+    "resultBytes": {
+      "median": 1929,
+      "max": 4688
+    },
+    "compactions": 33,
+    "tokens": {
+      "inputMedian": 33215,
+      "inputMax": 913737,
+      "outputMedian": 2608,
+      "outputMax": 19165
+    },
+    "milliseconds": {
+      "median": 33811,
+      "p90": 155657,
+      "max": 169148
+    },
+    "byCorpus": {
+      "lit": {
+        "tasks": 10,
+        "completed": 10,
+        "calls": {
+          "median": 21,
+          "p90": 22,
+          "max": 22
+        },
+        "turns": {
+          "median": 4,
+          "p90": 5,
+          "max": 5
+        },
+        "entries": {
+          "median": 48,
+          "max": 50
+        },
+        "journalBytes": {
+          "median": 48891,
+          "p90": 59662,
+          "max": 59662
+        },
+        "resultBytes": {
+          "median": 1929,
+          "max": 1929
+        },
+        "compactions": 0,
+        "tokens": {
+          "inputMedian": 27253,
+          "inputMax": 39407,
+          "outputMedian": 1678,
+          "outputMax": 7418
+        },
+        "milliseconds": {
+          "median": 23467,
+          "p90": 67476,
+          "max": 67476
+        }
+      },
+      "big": {
+        "tasks": 6,
+        "completed": 5,
+        "calls": {
+          "median": 106,
+          "p90": 164,
+          "max": 164
+        },
+        "turns": {
+          "median": 12,
+          "p90": 31,
+          "max": 31
+        },
+        "entries": {
+          "median": 236,
+          "max": 373
+        },
+        "journalBytes": {
+          "median": 553142,
+          "p90": 861143,
+          "max": 861143
+        },
+        "resultBytes": {
+          "median": 4688,
+          "max": 4688
+        },
+        "compactions": 33,
+        "tokens": {
+          "inputMedian": 303837,
+          "inputMax": 913737,
+          "outputMedian": 10949,
+          "outputMax": 19165
+        },
+        "milliseconds": {
+          "median": 133969,
+          "p90": 169148,
+          "max": 169148
+        }
+      }
+    }
+  },
+  "measurements": [
+    {
+      "task": "read every report and say which regions report wind from the north west",
+      "corpus": "lit",
+      "outcome": "completed",
+      "requests": 4,
+      "turns": 3,
+      "calls": 21,
+      "filesRead": 20,
+      "entries": 47,
+      "journalBytes": 48398,
+      "biggestResult": 1929,
+      "compactions": 0,
+      "inputTokens": 20109,
+      "outputTokens": 1678,
+      "milliseconds": 13611
+    },
+    {
+      "task": "read all the reports and give me one line per report: its region and its reading on day 30",
+      "corpus": "lit",
+      "outcome": "completed",
+      "requests": 3,
+      "turns": 2,
+      "calls": 21,
+      "filesRead": 20,
+      "entries": 46,
+      "journalBytes": 47297,
+      "biggestResult": 1929,
+      "compactions": 0,
+      "inputTokens": 13579,
+      "outputTokens": 1021,
+      "milliseconds": 11136
+    },
+    {
+      "task": "read all twenty reports, then tell me the highest single reading and which report it came from",
+      "corpus": "lit",
+      "outcome": "completed",
+      "requests": 4,
+      "turns": 3,
+      "calls": 21,
+      "filesRead": 20,
+      "entries": 47,
+      "journalBytes": 50120,
+      "biggestResult": 1929,
+      "compactions": 0,
+      "inputTokens": 20132,
+      "outputTokens": 2608,
+      "milliseconds": 27145
+    },
+    {
+      "task": "read every report and tell me the reading of day 3 for each report, in order",
+      "corpus": "lit",
+      "outcome": "completed",
+      "requests": 4,
+      "turns": 3,
+      "calls": 21,
+      "filesRead": 20,
+      "entries": 47,
+      "journalBytes": 46762,
+      "biggestResult": 1929,
+      "compactions": 0,
+      "inputTokens": 20093,
+      "outputTokens": 962,
+      "milliseconds": 5684
+    },
+    {
+      "task": "read all the reports and find the report whose day 1 reading is the lowest",
+      "corpus": "lit",
+      "outcome": "completed",
+      "requests": 4,
+      "turns": 3,
+      "calls": 21,
+      "filesRead": 20,
+      "entries": 47,
+      "journalBytes": 46736,
+      "biggestResult": 1929,
+      "compactions": 0,
+      "inputTokens": 20110,
+      "outputTokens": 756,
+      "milliseconds": 11237
+    },
+    {
+      "task": "read all twenty reports and tell me which observer signed the most reports",
+      "corpus": "lit",
+      "outcome": "completed",
+      "requests": 6,
+      "turns": 5,
+      "calls": 21,
+      "filesRead": 20,
+      "entries": 49,
+      "journalBytes": 58411,
+      "biggestResult": 1929,
+      "compactions": 0,
+      "inputTokens": 33224,
+      "outputTokens": 6531,
+      "milliseconds": 33811
+    },
+    {
+      "task": "read all twenty reports and summarize the survey in three sentences",
+      "corpus": "lit",
+      "outcome": "completed",
+      "requests": 6,
+      "turns": 5,
+      "calls": 21,
+      "filesRead": 20,
+      "entries": 49,
+      "journalBytes": 54218,
+      "biggestResult": 1929,
+      "compactions": 0,
+      "inputTokens": 33215,
+      "outputTokens": 3089,
+      "milliseconds": 26397
+    },
+    {
+      "task": "read all the reports and tell me the average reading on day 15",
+      "corpus": "lit",
+      "outcome": "completed",
+      "requests": 5,
+      "turns": 4,
+      "calls": 21,
+      "filesRead": 20,
+      "entries": 48,
+      "journalBytes": 48891,
+      "biggestResult": 1929,
+      "compactions": 0,
+      "inputTokens": 27253,
+      "outputTokens": 1571,
+      "milliseconds": 23467
+    },
+    {
+      "task": "read all twenty reports and say which instrument appears in the most reports",
+      "corpus": "lit",
+      "outcome": "completed",
+      "requests": 6,
+      "turns": 5,
+      "calls": 21,
+      "filesRead": 20,
+      "entries": 49,
+      "journalBytes": 46918,
+      "biggestResult": 1929,
+      "compactions": 0,
+      "inputTokens": 33138,
+      "outputTokens": 871,
+      "milliseconds": 10667
+    },
+    {
+      "task": "read every report and count how many readings are above 40",
+      "corpus": "lit",
+      "outcome": "completed",
+      "requests": 5,
+      "turns": 4,
+      "calls": 22,
+      "filesRead": 20,
+      "entries": 50,
+      "journalBytes": 59662,
+      "biggestResult": 1929,
+      "compactions": 0,
+      "inputTokens": 39407,
+      "outputTokens": 7418,
+      "milliseconds": 67476
+    },
+    {
+      "task": "read every report and give me the total of the day 1 readings",
+      "corpus": "big",
+      "outcome": "completed",
+      "requests": 1,
+      "turns": 0,
+      "calls": 0,
+      "filesRead": 0,
+      "entries": 2,
+      "journalBytes": 405,
+      "biggestResult": 0,
+      "compactions": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "milliseconds": 133969
+    },
+    {
+      "task": "read all forty reports, then tell me the highest single reading and which report it came from",
+      "corpus": "big",
+      "outcome": "completed",
+      "requests": 7,
+      "turns": 6,
+      "calls": 51,
+      "filesRead": 40,
+      "entries": 113,
+      "journalBytes": 256965,
+      "biggestResult": 4688,
+      "compactions": 3,
+      "inputTokens": 100785,
+      "outputTokens": 1616,
+      "milliseconds": 155657
+    },
+    {
+      "task": "read all forty reports and tell me which observer signed the most reports",
+      "corpus": "big",
+      "outcome": "completed",
+      "requests": 17,
+      "turns": 16,
+      "calls": 106,
+      "filesRead": 40,
+      "entries": 236,
+      "journalBytes": 553142,
+      "biggestResult": 4688,
+      "compactions": 6,
+      "inputTokens": 436955,
+      "outputTokens": 9535,
+      "milliseconds": 70197
+    },
+    {
+      "task": "read every report and write one line per report with its region and highest reading",
+      "corpus": "big",
+      "outcome": "completed",
+      "requests": 13,
+      "turns": 12,
+      "calls": 144,
+      "filesRead": 40,
+      "entries": 311,
+      "journalBytes": 761258,
+      "biggestResult": 4688,
+      "compactions": 9,
+      "inputTokens": 303837,
+      "outputTokens": 19165,
+      "milliseconds": 123963
+    },
+    {
+      "task": "read all forty reports and count how many readings are above 50",
+      "corpus": "big",
+      "outcome": "completed",
+      "requests": 9,
+      "turns": 8,
+      "calls": 61,
+      "filesRead": 49,
+      "entries": 135,
+      "journalBytes": 279584,
+      "biggestResult": 4688,
+      "compactions": 3,
+      "inputTokens": 191495,
+      "outputTokens": 10949,
+      "milliseconds": 67913
+    },
+    {
+      "task": "read every report and tell me which regions never report wind from the south",
+      "corpus": "big",
+      "outcome": "limitReached",
+      "requests": 32,
+      "turns": 31,
+      "calls": 164,
+      "filesRead": 40,
+      "entries": 373,
+      "journalBytes": 861143,
+      "biggestResult": 4688,
+      "compactions": 12,
+      "inputTokens": 913737,
+      "outputTokens": 13766,
+      "milliseconds": 169148
+    }
+  ]
+}

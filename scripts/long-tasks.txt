@@ -1,0 +1,21 @@
+# The long tasks the measurement runs. One task per line.
+# The prefix names the corpus the task runs against:
+#   lit: twenty reports of about 2 KB each - the shape of the literature's real task
+#   big: forty reports of about 4.7 KB each - past the context budget, on purpose
+
+lit: read all twenty reports, then tell me the highest single reading and which report it came from
+lit: read every report and say which regions report wind from the north west
+lit: read all the reports and give me one line per report: its region and its reading on day 30
+lit: read all twenty reports and tell me which observer signed the most reports
+lit: read every report and tell me the reading of day 3 for each report, in order
+lit: read all the reports and find the report whose day 1 reading is the lowest
+lit: read all twenty reports and summarize the survey in three sentences
+lit: read every report and count how many readings are above 40
+lit: read all the reports and tell me the average reading on day 15
+lit: read all twenty reports and say which instrument appears in the most reports
+big: read all forty reports, then tell me the highest single reading and which report it came from
+big: read every report and give me the total of the day 1 readings
+big: read all forty reports and tell me which observer signed the most reports
+big: read every report and write one line per report with its region and highest reading
+big: read all forty reports and count how many readings are above 50
+big: read every report and tell me which regions never report wind from the south

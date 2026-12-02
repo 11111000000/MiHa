@@ -85,6 +85,7 @@ qualities of the harness itself: **effective · reliable · small · frugal**.
 | `docs/research/04-build-vs-use.md` | our core against pi's: the measured comparison, the pros and the cons |
 | `docs/research/05-alternative-architectures.md` | the alternative architectures, and what the evidence says about ours |
 | `docs/research/06-measurements.md` | a hundred and thirteen tasks against MiniMax: what our own defaults cost |
+| `docs/research/07-long-tasks.md` | long tasks against MiniMax: where the bounds fire, and what firing them costs |
 
 ## Status
 
