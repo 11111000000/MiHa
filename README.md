@@ -89,7 +89,7 @@ qualities of the harness itself: **effective · reliable · small · frugal**.
 
 ## Status
 
-**v0.1** — released on 2026-11-28: [the release](https://github.com/11111000000/MiHa/releases/tag/v0.1),
+**v0.2** — released on 2026-12-03: [the release](https://github.com/11111000000/MiHa/releases/tag/v0.2),
 [the site](https://11111000000.github.io/MiHa/), [a live example](https://11111000000.github.io/MiHa/example/).
 Forty claims, each with a falsifier and a negative control that provably breaks it;
 444 tests; zero runtime dependencies.
