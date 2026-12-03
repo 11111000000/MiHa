@@ -75,6 +75,8 @@ qualities of the harness itself: **effective · reliable · small · frugal**.
 | `docs/adr/0019-worker-placement.md` | where the journal lives when the harness runs in a worker |
 | `docs/adr/0020-embeddable-first.md` | the peer is an optional layer; the wire is an interface between two instances of this harness |
 | `docs/adr/0021-peer-auth.md` | the peer link authenticates: the handshake before any task frame |
+| `docs/adr/0022-approve-questions.md` | the approve seam is asked about several calls at once: the harness hands the host the queue (D113, D114) |
+| `docs/adr/0023-summarizer-and-window.md` | the summarizer is handed what the driver holds; the full range is the host's, from its own journal (D115) |
 | `docs/adr/0004-quality-bar.md` | the quality bar and the budgets it is measured against |
 | `docs/adr/0003-core-scope.md` | how much of pi to take, and what "parity" means |
 | `docs/adr/0002-core-harness.md` | the architecture |
