@@ -245,14 +245,24 @@ export function openaiCompat(options: OpenAiCompatOptions): ProviderFn {
 		};
 		if (options.apiKey !== undefined) headers.authorization = `Bearer ${options.apiKey}`;
 
-		const body = {
-			...(request.options ?? {}),
-			model: request.model,
-			messages: toWireMessages(request.system, request.messages),
-			tools: toWireTools(request.tools),
-			stream: true,
-			stream_options: { include_usage: true },
-		};
+		// Building the request is the adapter's own work, and work that can fail
+		// belongs inside the guard: an adapter that raises is an adapter that breaks
+		// its own law - the dialect refusing a tool schema is the host's data, and the
+		// host's data is never the run's business.
+		let body: Record<string, unknown>;
+		try {
+			body = {
+				...(request.options ?? {}),
+				model: request.model,
+				messages: toWireMessages(request.system, request.messages),
+				tools: toWireTools(request.tools),
+				stream: true,
+				stream_options: { include_usage: true },
+			};
+		} catch (error) {
+			yield { type: "error", message: `the request could not be built: ${messageOf(error)}` };
+			return;
+		}
 
 		let response: ProviderResponse;
 		try {

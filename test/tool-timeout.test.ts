@@ -149,8 +149,15 @@ describe("the tool timeout", () => {
 		expect(resolveToolTimeout(Number.NaN)).toBe(DEFAULT_TOOL_TIMEOUT);
 		expect(resolveToolTimeout(-1)).toBe(DEFAULT_TOOL_TIMEOUT);
 		expect(resolveToolTimeout(0)).toBe(DEFAULT_TOOL_TIMEOUT);
-		expect(resolveToolTimeout(Number.POSITIVE_INFINITY)).toBe(Number.POSITIVE_INFINITY);
 		expect(resolveToolTimeout(500)).toBe(500);
+	});
+
+	test("the deadline cannot be asked away: Infinity gets the default", () => {
+		// The law is that a tool call cannot hold the run open forever. A host that
+		// could ask for no timeout would be holding the pen that writes the law, so
+		// the largest number a host may name still names a deadline.
+		expect(resolveToolTimeout(Number.POSITIVE_INFINITY)).toBe(DEFAULT_TOOL_TIMEOUT);
+		expect(resolveToolTimeout(3_600_000)).toBe(3_600_000);
 	});
 	test("the approval has a deadline too: a host that never answers does not hold the run open", async () => {
 		const slow: ToolDefinition = {

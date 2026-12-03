@@ -102,12 +102,14 @@ export const DEFAULT_TOOL_TIMEOUT = 120_000;
 /**
  * Resolves the host's tool timeout into the one the driver enforces.
  *
- * `Infinity` disables the timeout. A timeout that is not a number, or a negative one,
- * is nonsense, and nonsense gets the default.
+ * A timeout that is not a number, or a negative one, is nonsense, and nonsense gets
+ * the default. `Infinity` gets it too: a bound that can be asked away is not a bound,
+ * and the law is that a tool call cannot hold the run open forever. A host that needs
+ * longer raises the number.
  */
 export function resolveToolTimeout(timeout: number | undefined): number {
 	if (timeout === undefined) return DEFAULT_TOOL_TIMEOUT;
-	if (timeout === Number.POSITIVE_INFINITY) return timeout;
+	if (timeout === Number.POSITIVE_INFINITY) return DEFAULT_TOOL_TIMEOUT;
 	if (Number.isNaN(timeout) || timeout <= 0) return DEFAULT_TOOL_TIMEOUT;
 	return timeout;
 }

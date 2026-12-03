@@ -563,3 +563,32 @@ describe("the request seam", () => {
 		expect(assistant.errorMessage).toContain("the host returned no request");
 	});
 });
+
+
+describe("the seam's view of the request", () => {
+	test("the seam is handed the core's request unchanged", async () => {
+		let asked: ProviderRequest | undefined;
+		const cfg = config();
+		const message = userMessage("hello");
+		const run = runAgent(
+			cfg,
+			{
+				callProvider: async function* () {
+					yield done("stop");
+				},
+				prepareRequest: (request) => {
+					asked = request;
+					return request;
+				},
+			},
+			{ message },
+		);
+
+		await collect(run);
+
+		// The seam rewrites the request the core built; it is not invited to guess at
+		// one. A seam that received a copy with a field missing would pass every test
+		// that only watched the provider.
+		expect(asked).toEqual(coreRequest(cfg, message));
+	});
+});

@@ -111,6 +111,16 @@ describe("the phase is derived, never stored", () => {
 			expect(typeof descriptor?.get).toBe("function");
 		}
 	});
+
+	test("a copy of the state carries no phase that could disagree with it", () => {
+		// The getter is not enumerable, so a spread leaves it behind - and a spread
+		// copy is how hosts fork and resume. A copy that carried the last value it
+		// read would name a phase the copy's own journal does not support.
+		const state = step(initialState(config()), { kind: "prompt", message: userMessage("go") }).state;
+		const copy = { ...state };
+		expect(Object.getOwnPropertyDescriptor(copy, "phase")?.value).toBeUndefined();
+		expect(phaseOf(copy)).toBe(phaseOf(state));
+	});
 });
 
 describe("the phase names what the run is doing", () => {

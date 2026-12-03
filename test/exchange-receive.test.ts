@@ -1056,3 +1056,45 @@ describe("the receiving side of the exchange", () => {
 		expect(peer.sent.filter((frame) => frame.kind === "result")).toHaveLength(1);
 	});
 });
+
+
+describe("our own tools through the exchange's wrapper", () => {
+	test("a tool that reports progress gets the report it would get outside", async () => {
+		// The wrapper counts the running tools so the receiving side can stop before
+		// it sends the result. Counting must not change what the tool is given: the
+		// fourth argument is the tool's own progress report, and a wrapper that
+		// dropped it would break a tool the page offered in good faith.
+		const reported: string[] = [];
+		const noisy: ToolDefinition = {
+			name: "noisy",
+			description: "reports its progress",
+			parameters: { kind: "object", properties: {} },
+			execute: async (_call, _args, _signal, report) => {
+				report({ content: [{ type: "text", text: "half" }] });
+				reported.push("half");
+				return { content: [{ type: "text", text: "done" }] };
+			},
+		};
+		const peer = fakePort();
+		const script: readonly (readonly ProviderEvent[])[] = [
+			[
+				{ type: "tool_call_start", id: "c1", name: "noisy" },
+				{ type: "tool_arguments_delta", id: "c1", delta: "{}" },
+				done("toolUse"),
+			],
+			[{ type: "text_delta", delta: "done" }, done("stop")],
+		];
+		const task = receive({
+			port: peer.port,
+			taskId: "t1",
+			config: config(8, [noisy]),
+			host: { callProvider: scriptedProvider(script) },
+		});
+
+		peer.fromPeer(offer());
+		await settles(task.outcome);
+
+		expect(reported).toEqual(["half"]);
+		expect(sentOutcome(peer.sent)).toEqual({ kind: "completed" });
+	});
+});
