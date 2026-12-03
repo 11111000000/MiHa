@@ -80,7 +80,7 @@ green.
 
 MiHa is a reference-grade browser agent harness: its budget, its laws and its document graph are all machine-checked, and every claim below is proven with a negative control
 
-40 claim(s).
+41 claim(s).
 
 ```sh
 mathc run

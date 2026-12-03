@@ -287,6 +287,8 @@ loses it loses the link.
 | the fieldwork | `docs/adr/0018-fieldwork.md` |
 | the peer is an optional layer | `docs/adr/0020-embeddable-first.md` |
 | the peer link authenticates | `docs/adr/0021-peer-auth.md` |
+| the approve seam is asked about several calls at once (D113, D114) | `docs/adr/0022-approve-questions.md` |
+| the summarizer is handed what the driver holds (D115) | `docs/adr/0023-summarizer-and-window.md` |
 | what was read and measured | `docs/research/` |
 
 ## The method
